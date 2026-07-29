@@ -1,65 +1,100 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>타이틀 바 위젯</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: transparent;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        
-        /* 600x65 px 고정 크기 및 디자인 컨테이너 */
-        .title-bar {
-            width: 600px;
-            height: 65px;
-            
-            /* [배경 설정] 단색 또는 그라데이션 변경 가능 */
-            background: linear-gradient(90deg, #007bff 0%, #00c6ff 100%);
-            
-            display: flex;
-            align-items: center;
-            padding-left: 20px; /* 왼쪽 여백 */
-            border-radius: 2px; /* 모서리 둥글기 (필요시 0으로 수정 가능) */
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
+<div align="center">
 
-        /* 글자 스타일 설정 */
-        .title-text {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            font-size: 22px;     /* 글자 크기 조정 가능 */
-            font-weight: bold;   /* 굵기 조절 가능 */
-            
-            /* [글자 색상 설정] 
-               1. 단색을 원할 경우: color: #ffffff; 로 수정하고 아래 background-clip 등은 삭제하세요.
-               2. 글자 그라데이션을 원할 경우: 아래 코드를 그대로 유지하세요. */
-            color: #ffffff;
-            /* background: linear-gradient(90deg, #ffffff, #e0e0e0);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent; */
-        }
-    </style>
-</head>
-<body>
+<div style="
+width:600px;
+height:65px;
+border:2px solid #2f80ed;
+font-family:'Segoe UI',sans-serif;
+overflow:hidden;
+">
 
-    <!-- 
-      [사용 방법]
-      1. 글 내용 변경: 아래 • 관련작 텍스트를 원하는 내용으로 바꾸세요.
-      2. 배경색/그라데이션 변경: <style> 안의 .title-bar 배경 속성을 수정하세요.
-      3. 글자색 변경: .title-text 의 color 혹은 그라데이션 속성을 수정하세요.
-    -->
-    <div class="title-bar">
-        <div class="title-text">• 관련작</div>
-    </div>
+<!-- 제목 -->
+<div style="
+height:28px;
+line-height:28px;
+background:#2f80ed;
+color:white;
+font-size:22px;
+font-weight:700;
+text-align:center;
+">
+나루토의 에피소드
+</div>
 
-</body>
-</html>
+<!-- 내용 -->
+<div style="
+display:flex;
+height:37px;
+background:#ffffff;
+">
+
+<div style="
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:15px;
+font-weight:600;
+color:#2f80ed;
+">
+예고 헤드
+</div>
+
+<div style="
+width:55px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:18px;
+font-weight:bold;
+color:#555;
+border-left:1px solid #ddd;
+border-right:1px solid #ddd;
+">
+→
+</div>
+
+<div style="
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:15px;
+font-weight:600;
+background:#2f80ed;
+color:white;
+">
+얼버프
+</div>
+
+<div style="
+width:55px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:18px;
+font-weight:bold;
+color:#555;
+border-left:1px solid #ddd;
+border-right:1px solid #ddd;
+">
+→
+</div>
+
+<div style="
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:15px;
+font-weight:600;
+color:#2f80ed;
+">
+미정
+</div>
+
+</div>
+
+</div>
+
+</div>
