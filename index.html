@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=600, initial-scale=1.0">
-    <title>에피소드 박스 위젯</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>타이틀 바 위젯</title>
     <style>
         * {
             box-sizing: border-box;
@@ -11,105 +11,55 @@
         body {
             margin: 0;
             padding: 0;
-            width: 600px;
-            height: 65px;
             background-color: transparent;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
         }
-        .episode-container {
+        
+        /* 600x65 px 고정 크기 및 디자인 컨테이너 */
+        .title-bar {
             width: 600px;
             height: 65px;
-            border: 2px solid #000;
-            display: flex;
-            flex-direction: column;
-            background: #ffffff;
-        }
-        /* 상단 타이틀 영역 (크기 600x32, 그라데이션 적용) */
-        .episode-header {
-            width: 100%;
-            height: 32px;
-            background: linear-gradient(90deg, var(--header-bg-start, #00c6ff), var(--header-bg-end, #0072ff));
-            color: var(--header-text-color, #ffffff);
-            text-align: center;
-            font-weight: bold;
-            font-size: 14px;
-            line-height: 32px;
-        }
-        /* 하단 버튼 및 텍스트 영역 (크기 600x31) */
-        .episode-body {
-            width: 100%;
-            height: 31px;
-            display: flex;
-            background-color: var(--body-bg-color, #ffffff);
-        }
-        .episode-item {
-            flex: 1;
-            height: 100%;
+            
+            /* [배경 설정] 단색 또는 그라데이션 변경 가능 */
+            background: linear-gradient(90deg, #007bff 0%, #00c6ff 100%);
+            
             display: flex;
             align-items: center;
-            justify-content: center;
-            border-right: 1px solid #ddd;
-            color: var(--body-text-color, #000000);
-            font-size: 13px;
-            font-weight: 500;
-            text-decoration: none;
+            padding-left: 20px; /* 왼쪽 여백 */
+            border-radius: 2px; /* 모서리 둥글기 (필요시 0으로 수정 가능) */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
-        .episode-item:last-child {
-            border-right: none;
-        }
-        .arrow {
-            flex: 0 0 35px;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #f9f9f9;
-            color: #555;
-            font-size: 12px;
-        }
-        .highlight {
-            color: var(--highlight-color, #0066ff);
-            font-weight: bold;
+
+        /* 글자 스타일 설정 */
+        .title-text {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 22px;     /* 글자 크기 조정 가능 */
+            font-weight: bold;   /* 굵기 조절 가능 */
+            
+            /* [글자 색상 설정] 
+               1. 단색을 원할 경우: color: #ffffff; 로 수정하고 아래 background-clip 등은 삭제하세요.
+               2. 글자 그라데이션을 원할 경우: 아래 코드를 그대로 유지하세요. */
+            color: #ffffff;
+            /* background: linear-gradient(90deg, #ffffff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; */
         }
     </style>
 </head>
 <body>
 
-    <div class="episode-container">
-        <!-- 상단 타이틀 -->
-        <div class="episode-header" id="boxTitle">나루토의 에피소드</div>
-        <!-- 하단 내용 -->
-        <div class="episode-body">
-            <div class="episode-item highlight" id="item1">에그 헤드</div>
-            <div class="arrow">→</div>
-            <div class="episode-item" id="item2">엘바프</div>
-            <div class="arrow">→</div>
-            <div class="episode-item" id="item3">미정</div>
-        </div>
+    <!-- 
+      [사용 방법]
+      1. 글 내용 변경: 아래 • 관련작 텍스트를 원하는 내용으로 바꾸세요.
+      2. 배경색/그라데이션 변경: <style> 안의 .title-bar 배경 속성을 수정하세요.
+      3. 글자색 변경: .title-text 의 color 혹은 그라데이션 속성을 수정하세요.
+    -->
+    <div class="title-bar">
+        <div class="title-text">• 관련작</div>
     </div>
 
-    <script>
-        // URL 주소 뒤에 붙은 옵션을 읽어와서 색상과 텍스트를 실시간으로 바꾸는 시스템
-        const urlParams = new URLSearchParams(window.location.search);
-        
-        // 1. 타이틀 변경 (예: ?title=주술회전의 에피소드)
-        if(urlParams.has('title')) {
-            document.getElementById('boxTitle').innerText = urlParams.get('title');
-        }
-        
-        // 2. 그라데이션 색상 변경 (예: ?bg1=ff0000&bg2=0000ff)
-        const root = document.documentElement;
-        if(urlParams.has('bg1')) root.style.setProperty('--header-bg-start', '#' + urlParams.get('bg1'));
-        if(urlParams.has('bg2')) root.style.setProperty('--header-bg-end', '#' + urlParams.get('bg2'));
-        
-        // 3. 타이틀 글자색 변경 (예: ?htext=ffffff)
-        if(urlParams.has('htext')) root.style.setProperty('--header-text-color', '#' + urlParams.get('htext'));
-
-        // 4. 아이템 내용 변경 (예: ?i1=시부야&i2=사멸회유&i3=결전)
-        if(urlParams.has('i1')) document.getElementById('item1').innerText = urlParams.get('i1');
-        if(urlParams.has('i2')) document.getElementById('item2').innerText = urlParams.get('i2');
-        if(urlParams.has('i3')) document.getElementById('item3').innerText = urlParams.get('i3');
-    </script>
 </body>
 </html>
