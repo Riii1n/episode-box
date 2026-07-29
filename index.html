@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>에피소드 박스</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: transparent;
+            margin: 0;
+            padding: 10px;
+        }
+        .episode-container {
+            width: 100%;
+            max-width: 700px;
+            border: 2px solid #000;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        /* 상단 타이틀 영역 (그라데이션 적용 가능) */
+        .episode-header {
+            background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%); /* 원하는 그라데이션 색상으로 변경 */
+            color: #ffffff; /* 타이틀 글자색 */
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px;
+        }
+        /* 하단 버튼 및 텍스트 영역 */
+        .episode-body {
+            display: flex;
+            background-color: #ffffff;
+            text-align: center;
+            font-size: 14px;
+        }
+        .episode-item {
+            flex: 1;
+            padding: 12px 5px;
+            border-right: 1px solid #e0e0e0;
+            color: #000000; /* 기본 글자색 */
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .episode-item:last-child {
+            border-right: none;
+        }
+        .arrow {
+            flex: 0 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        /* 특정 강조 글자색 (예: 파란색 링크 텍스트) */
+        .highlight {
+            color: #0066ff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="episode-container">
+        <!-- 상단 타이틀 -->
+        <div class="episode-header">
+            나루토의 에피소드
+        </div>
+        <!-- 내용 행 -->
+        <div class="episode-body">
+            <div class="episode-item highlight">에그 헤드</div>
+            <div class="arrow">→</div>
+            <div class="episode-item">엘바프</div>
+            <div class="arrow">→</div>
+            <div class="episode-item">미정</div>
+        </div>
+    </div>
+
+</body>
+</html>
