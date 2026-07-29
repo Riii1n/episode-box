@@ -1,100 +1,168 @@
-<div align="center">
+<!-- 
+  ============================================
+  사용법 (아래 :root 안의 값만 수정하세요)
+  ============================================
+  --bar-w / --bar-h        : 전체 크기 (기본 600x65px)
+  --title-bg               : 제목 줄 배경색
+  --title-color            : 제목 글자색 (그라데이션 쓰려면 --title-gradient 사용)
+  --title-gradient         : 그라데이션 쓰고 싶으면 이 값 채우고, 
+                              title 텍스트에 class="gradient" 추가
+  --item-bg                : 일반 항목 배경색
+  --item-color             : 일반 항목 글자색
+  --item-active-bg         : 강조(선택된) 항목 배경색
+  --item-active-color       : 강조 항목 글자색
+  --arrow-color            : 화살표 색
+  --font-size-title        : 제목 글자 크기
+  --font-size-item         : 항목 글자 크기
+  ============================================
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root {
+    /* 전체 크기 */
+    --bar-w: 600px;
+    --bar-h: 65px;
 
-<div style="
-width:600px;
-height:65px;
-border:2px solid #2f80ed;
-font-family:'Segoe UI',sans-serif;
-overflow:hidden;
-">
+    /* 제목 줄 */
+    --title-bg: #1f8fff;         /* 배경색 */
+    --title-color: #ffffff;      /* 단색 글자색 */
+    --title-gradient: linear-gradient(90deg, #ff6a00, #ee0979); /* 그라데이션용 */
 
-<!-- 제목 -->
-<div style="
-height:28px;
-line-height:28px;
-background:#2f80ed;
-color:white;
-font-size:22px;
-font-weight:700;
-text-align:center;
-">
-나루토의 에피소드
-</div>
+    /* 일반 항목 */
+    --item-bg: #ffffff;
+    --item-color: #1f8fff;
+    --item-border: #1f8fff;
 
-<!-- 내용 -->
-<div style="
-display:flex;
-height:37px;
-background:#ffffff;
-">
+    /* 강조 항목 (현재 페이지 등) */
+    --item-active-bg: #1f8fff;
+    --item-active-color: #ffffff;
 
-<div style="
-flex:1;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:15px;
-font-weight:600;
-color:#2f80ed;
-">
-예고 헤드
-</div>
+    /* 화살표 */
+    --arrow-color: #333333;
 
-<div style="
-width:55px;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:18px;
-font-weight:bold;
-color:#555;
-border-left:1px solid #ddd;
-border-right:1px solid #ddd;
-">
-→
-</div>
+    /* 폰트 크기 */
+    --font-size-title: 13px;
+    --font-size-item: 12px;
 
-<div style="
-flex:1;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:15px;
-font-weight:600;
-background:#2f80ed;
-color:white;
-">
-얼버프
-</div>
+    --radius: 4px;
+  }
 
-<div style="
-width:55px;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:18px;
-font-weight:bold;
-color:#555;
-border-left:1px solid #ddd;
-border-right:1px solid #ddd;
-">
-→
-</div>
+  * { box-sizing: border-box; }
 
-<div style="
-flex:1;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:15px;
-font-weight:600;
-color:#2f80ed;
-">
-미정
-</div>
+  body {
+    margin: 0;
+    padding: 20px;
+    background: #f2f4f7;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  }
 
-</div>
+  .banner {
+    width: var(--bar-w);
+    height: var(--bar-h);
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
 
-</div>
+  .banner-title {
+    background: var(--title-bg);
+    color: var(--title-color);
+    font-weight: bold;
+    font-size: var(--font-size-title);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+  }
 
-</div>
+  /* 그라데이션 글자를 쓰고 싶으면 title에 class="gradient" 추가 */
+  .banner-title.gradient {
+    background: none; /* 필요시 배경 유지하려면 이 줄 지우세요 */
+    background-color: var(--title-bg);
+  }
+  .banner-title.gradient span.gradient-text {
+    background: var(--title-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .banner-items {
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+  }
+
+  .item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--item-bg);
+    color: var(--item-color);
+    border: 1px solid var(--item-border);
+    font-size: var(--font-size-item);
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 4px;
+  }
+
+  .item.active {
+    background: var(--item-active-bg);
+    color: var(--item-active-color);
+  }
+
+  .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    color: var(--arrow-color);
+    font-size: 14px;
+    background: var(--item-bg);
+    border-top: 1px solid var(--item-border);
+    border-bottom: 1px solid var(--item-border);
+  }
+
+  /* 예시를 여러 개 보여주기 위한 간격용 (실제 사용 시 삭제 가능) */
+  .example-gap { height: 20px; }
+</style>
+</head>
+<body>
+
+  <!-- 예시 1 : 단색 제목 -->
+  <div class="banner">
+    <div class="banner-title">나루토의 에피소드</div>
+    <div class="banner-items">
+      <div class="item">에그 헤드</div>
+      <div class="arrow">→</div>
+      <div class="item active">엘바프</div>
+      <div class="arrow">→</div>
+      <div class="item">미정</div>
+    </div>
+  </div>
+
+  <div class="example-gap"></div>
+
+  <!-- 예시 2 : 그라데이션 제목 -->
+  <div class="banner">
+    <div class="banner-title gradient">
+      <span class="gradient-text">주술회전의 에피소드</span>
+    </div>
+    <div class="banner-items">
+      <div class="item">사멸회유 편</div>
+      <div class="arrow">→</div>
+      <div class="item active">이색마경 신주쿠 결전</div>
+    </div>
+  </div>
+
+</body>
+</html>
